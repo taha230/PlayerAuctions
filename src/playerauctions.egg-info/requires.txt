@@ -1,0 +1,14 @@
+SQLAlchemy<3.0,>=2.0
+psycopg[binary,pool]<4.0,>=3.2
+alembic<2.0,>=1.13
+cryptography<44.0,>=42.0
+pydantic<3.0,>=2.7
+python-dotenv<2.0,>=1.0
+psutil<7.0,>=5.9
+PySide6<7.0,>=6.7
+
+[dev]
+pytest<9.0,>=8.2
+ruff<1.0,>=0.6
+mypy<2.0,>=1.11
+types-psutil<7.0,>=5.9

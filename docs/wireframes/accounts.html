@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerAuctions — Accounts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#62DF7D',
+        'on-primary': '#003914',
+        'primary-container': '#1CA64D',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#F9BC53',
+        'on-secondary': '#432C00',
+        'secondary-container': '#BD8721',
+        'on-secondary-container': '#0A0400',
+        'info': '#60A5FA',
+        'on-info': '#0B1E3D',
+        'info-container': '#2563EB',
+        'on-info-container': '#FFFFFF',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#991B1B',
+        'on-error-container': '#FEE2E2',
+        'background': '#0B0E11',
+        'on-background': '#E1E2E7',
+        'surface': '#111417',
+        'surface-container-lowest': '#0B0E11',
+        'surface-container-low': '#16191D',
+        'surface-container': '#1D2023',
+        'surface-container-high': '#272A2D',
+        'surface-container-highest': '#323538',
+        'on-surface': '#E1E2E7',
+        'on-surface-variant': '#A9ABAF',
+        'outline': '#5C5F62',
+        'outline-variant': '#2E3134',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Windows Desktop Titlebar Chrome -->
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-xs font-medium">PA</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">PlayerAuctions v27.6.8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Minimize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">minimize</span>
+        </button>
+        <button type="button" aria-label="Maximize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">crop_square</span>
+        </button>
+        <button type="button" aria-label="Close window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-surface border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-secondary-container border border-secondary flex items-center justify-center shrink-0">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-secondary-container">PA</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">PlayerAuctions</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Manage accounts, remotes and bots</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System online" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">online</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">32 consoles</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary tabular-nums">v27.6.8</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">accounts 687/687</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Update</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Primary sections" class="px-page-margin pt-gutter-sm bg-surface border-b border-outline-variant">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Workspace sections" class="flex flex-wrap items-center gap-gutter-xs">
+          <button role="tab" id="tab-accounts" aria-selected="true" tabindex="0" class="px-gutter-lg py-gutter-sm rounded-t-sm bg-surface-container border-t border-x border-primary text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Accounts</span>
+          </button>
+          <button role="tab" id="tab-monitor" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Monitor</span>
+          </button>
+          <button role="tab" id="tab-consoles" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consoles</span>
+          </button>
+          <button role="tab" id="tab-status" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Status</span>
+          </button>
+          <button role="tab" id="tab-policies" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policies</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Accounts Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin bg-background">
+
+      <!-- Action Toolbar -->
+      <section aria-label="Accounts import and display controls" class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Import CSV</span>
+          </button>
+
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">CSV template</span>
+          </button>
+
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <input id="chk-show-secrets" type="checkbox" class="w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary focus:ring-offset-0">
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Show secrets</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">721 accounts • 32 consoles • website 687/687 slots</span>
+        </div>
+      </section>
+
+      <!-- Accounts Data Table -->
+      <section aria-label="Accounts registry table" class="flex-1 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface border-b border-outline-variant">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Console</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Gamertag</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">MicrosoftEmail</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">MicrosoftPass</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">MicrosoftGauth</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">EAEmail</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">EAPass</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">EAGauth</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Platform</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Remote</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Website</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody" class="divide-y divide-outline-variant">
+              <!-- Rows rendered by inline script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var rows = [
+        { console: 6, gamertag: "GSix01", msEmail: "kayleigh_hooper29@outlook.com", msPass: "Kh#94mPx!2", msGauth: "JBSWY3DPEHPK3PXP", eaEmail: "kayleigh_hooper29@outlook.com", eaPass: "Ea!94kLm#7", eaGauth: "849201", platform: "one", remote: "yes", website: "Registered" },
+        { console: 6, gamertag: "GSix02", msEmail: "alpha_corbin75@outlook.com", msPass: "Ac$72nQr!8", msGauth: "KRSXG5CTMVRXEZLU", eaEmail: "alpha_corbin75@outlook.com", eaPass: "Ea$72nQr!8", eaGauth: "391044", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix03", msEmail: "quick_carolyn85@outlook.com", msPass: "Qc@81vBt#4", msGauth: "MFRGGZDFMZTWQ2LK", eaEmail: "quick_carolyn85@outlook.com", eaPass: "Ea@81vBt#4", eaGauth: "502918", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix04", msEmail: "lucius_serna60@outlook.com", msPass: "Ls!60wZy#9", msGauth: "NB2HI4DTHIXS653P", eaEmail: "lucius_serna60@outlook.com", eaPass: "Ea!60wZy#9", eaGauth: "774120", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix05", msEmail: "brock_slaughter3@outlook.com", msPass: "Bs#39pLm!5", msGauth: "OVZXI33ONVUXIZLT", eaEmail: "brock_slaughter3@outlook.com", eaPass: "Ea#39pLm!5", eaGauth: "618392", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix06", msEmail: "ashlee_portillo49@outlook.com", msPass: "Ap$49kRt#1", msGauth: "PF2WY33PMVXGS23A", eaEmail: "ashlee_portillo49@outlook.com", eaPass: "Ea$49kRt#1", eaGauth: "120495", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix07", msEmail: "gallo_marcus11@outlook.com", msPass: "Gm@11xVw#6", msGauth: "Q52XI2LOMZXW4ZLO", eaEmail: "gallo_marcus11@outlook.com", eaPass: "Ea@11xVw#6", eaGauth: "903412", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix08", msEmail: "donell_porter22@outlook.com", msPass: "Dp!22cBn#3", msGauth: "R5XWI3LOMZUXI2LP", eaEmail: "donell_porter22@outlook.com", eaPass: "Ea!22cBn#3", eaGauth: "445819", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix09", msEmail: "gifford_tonia12@outlook.com", msPass: "Gt#12zQp!7", msGauth: "S5YWI4LPMZXW43LQ", eaEmail: "gifford_tonia12@outlook.com", eaPass: "Ea#12zQp!7", eaGauth: "283746", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix10", msEmail: "marietta_nieves55@outlook.com", msPass: "Mn$55mKj#2", msGauth: "T5ZWI5LQNBXW44LR", eaEmail: "marietta_nieves55@outlook.com", eaPass: "Ea$55mKj#2", eaGauth: "661920", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix11", msEmail: "roman_nicholson56@outlook.com", msPass: "Rn@56vCx#8", msGauth: "U52WI6LRNCXW45LS", eaEmail: "roman_nicholson56@outlook.com", eaPass: "Ea@56vCx#8", eaGauth: "739104", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix12", msEmail: "tory_hendrix04@outlook.com", msPass: "Th!04bNm#5", msGauth: "V53WI7LSNDXW46LT", eaEmail: "tory_hendrix04@outlook.com", eaPass: "Ea!04bNm#5", eaGauth: "518293", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix13", msEmail: "claire_watkins18@outlook.com", msPass: "Cw#18lKp!9", msGauth: "W54WI8LTNEXW47LU", eaEmail: "claire_watkins18@outlook.com", eaPass: "Ea#18lKp!9", eaGauth: "829301", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix14", msEmail: "muriel_hilliard78@outlook.com", msPass: "Mh$78qWe#4", msGauth: "X55WI9LUNFXW48LV", eaEmail: "muriel_hilliard78@outlook.com", eaPass: "Ea$78qWe#4", eaGauth: "194827", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix15", msEmail: "duffy_kendra09@outlook.com", msPass: "Dk@09rTy#6", msGauth: "Y56WI0LVNGXW49LW", eaEmail: "duffy_kendra09@outlook.com", eaPass: "Ea@09rTy#6", eaGauth: "304958", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix16", msEmail: "skaggs_gaige57@outlook.com", msPass: "Sg!57uIo#1", msGauth: "Z57WI1LWNHXW50LX", eaEmail: "skaggs_gaige57@outlook.com", eaPass: "Ea!57uIo#1", eaGauth: "675849", platform: "xs", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix17", msEmail: "estelle_bergeron64@outlook.com", msPass: "Eb#64pAs!3", msGauth: "A58WI2LXNIXW51LY", eaEmail: "estelle_bergeron64@outlook.com", eaPass: "Ea#64pAs!3", eaGauth: "918273", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix18", msEmail: "garrison_trace25@outlook.com", msPass: "Gt$25dFg#7", msGauth: "B59WI3LYNJXW52LZ", eaEmail: "garrison_trace25@outlook.com", eaPass: "Ea$25dFg#7", eaGauth: "475869", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix19", msEmail: "kaela_sutton33@outlook.com", msPass: "Ks@33hJk#2", msGauth: "C60WI4LZNKXW53MA", eaEmail: "kaela_sutton33@outlook.com", eaPass: "Ea@33hJk#2", eaGauth: "586970", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix20", msEmail: "matthew_crane42@outlook.com", msPass: "Mc!42lZx#8", msGauth: "D61WI5MANLXW54MB", eaEmail: "matthew_crane42@outlook.com", eaPass: "Ea!42lZx#8", eaGauth: "203948", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix21", msEmail: "bree_benoit50@outlook.com", msPass: "Bb#50cVb!5", msGauth: "E62WI6MBNMXW55MC", eaEmail: "bree_benoit50@outlook.com", eaPass: "Ea#50cVb!5", eaGauth: "837465", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "GSix22", msEmail: "gregorio_dodge98@outlook.com", msPass: "Gd$98nMq#4", msGauth: "F63WI7MCNNXW56MD", eaEmail: "gregorio_dodge98@outlook.com", eaPass: "Ea$98nMq#4", eaGauth: "192837", platform: "one", remote: "", website: "Registered" },
+        { console: 6, gamertag: "Accgame10", msEmail: "tyrianacastellaw2ci51@outlook.com", msPass: "Tc@51wEr#9", msGauth: "G64WI8MDNOXW57ME", eaEmail: "tyrianacastellaw2ci51@outlook.com", eaPass: "Ea@51wEr#9", eaGauth: "647382", platform: "Fc", remote: "", website: "Switch FC only (not registered)" },
+        { console: 8, gamertag: "GEight01", msEmail: "brantley_erick15@outlook.com", msPass: "Be!15tYu#6", msGauth: "H65WI9MENPXW58MF", eaEmail: "brantley_erick15@outlook.com", eaPass: "Ea!15tYu#6", eaGauth: "920183", platform: "PS5", remote: "yes", website: "Registered" },
+        { console: 8, gamertag: "GEight02", msEmail: "elias_gould81@outlook.com", msPass: "Eg#81iOp!1", msGauth: "I66WI0MFNQXW59MG", eaEmail: "elias_gould81@outlook.com", eaPass: "Ea#81iOp!1", eaGauth: "374859", platform: "PS5", remote: "", website: "Registered" },
+        { console: 8, gamertag: "GEight03", msEmail: "kenna_sloan53@outlook.com", msPass: "Ks$53aSd#3", msGauth: "J67WI1MGNRXW60MH", eaEmail: "kenna_sloan53@outlook.com", eaPass: "Ea$53aSd#3", eaGauth: "564738", platform: "PS5", remote: "", website: "Registered" }
+      ];
+
+      var tbody = document.getElementById("accounts-tbody");
+      var showSecretsChk = document.getElementById("chk-show-secrets");
+
+      function maskText(value, dotCount) {
+        return "•".repeat(dotCount);
+      }
+
+      function renderTable() {
+        var reveal = showSecretsChk.checked;
+        tbody.innerHTML = rows.map(function (row, idx) {
+          var rowBg = idx % 2 === 0 ? "bg-surface-container-low" : "bg-surface";
+          var isRegistered = row.website === "Registered";
+          var websiteClass = isRegistered ? "text-primary" : "text-on-surface-variant";
+
+          return (
+            '<tr class="' + rowBg + ' hover:bg-surface-container transition-colors duration-state-change ease-state-change">' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-sm text-primary tabular-nums whitespace-nowrap">' + row.console + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface whitespace-nowrap">' + row.gamertag + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant max-w-[180px] truncate" title="' + row.msEmail + '">' + row.msEmail + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant whitespace-nowrap">' + (reveal ? row.msPass : maskText(row.msPass, 10)) + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant whitespace-nowrap">' + (reveal ? row.msGauth : maskText(row.msGauth, 12)) + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant max-w-[180px] truncate" title="' + row.eaEmail + '">' + row.eaEmail + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant whitespace-nowrap">' + (reveal ? row.eaPass : maskText(row.eaPass, 10)) + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant whitespace-nowrap">' + (reveal ? row.eaGauth : maskText(row.eaGauth, 6)) + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface whitespace-nowrap">' + row.platform + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface whitespace-nowrap">' + row.remote + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-body text-body-sm ' + websiteClass + ' whitespace-nowrap">' + row.website + '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      showSecretsChk.addEventListener("change", renderTable);
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

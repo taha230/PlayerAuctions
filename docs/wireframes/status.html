@@ -1,0 +1,436 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerAuctions — Status</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#62DF7D',
+        'on-primary': '#003914',
+        'primary-container': '#1CA64D',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#F9BC53',
+        'on-secondary': '#432C00',
+        'secondary-container': '#BD8721',
+        'on-secondary-container': '#0A0400',
+        'info': '#60A5FA',
+        'on-info': '#0B1E3D',
+        'info-container': '#2563EB',
+        'on-info-container': '#FFFFFF',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#991B1B',
+        'on-error-container': '#FEE2E2',
+        'background': '#0B0E11',
+        'on-background': '#E1E2E7',
+        'surface': '#111417',
+        'surface-container-lowest': '#0B0E11',
+        'surface-container-low': '#16191D',
+        'surface-container': '#1D2023',
+        'surface-container-high': '#272A2D',
+        'surface-container-highest': '#323538',
+        'on-surface': '#E1E2E7',
+        'on-surface-variant': '#A9ABAF',
+        'outline': '#5C5F62',
+        'outline-variant': '#2E3134',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Windows Desktop Titlebar Chrome -->
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-xs font-medium">PA</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">PlayerAuctions v27.6.8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Minimize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">minimize</span>
+        </button>
+        <button type="button" aria-label="Maximize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">crop_square</span>
+        </button>
+        <button type="button" aria-label="Close window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-surface border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-secondary-container border border-secondary flex items-center justify-center shrink-0">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-secondary-container">PA</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">PlayerAuctions</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Manage accounts, remotes and bots</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System online" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">online</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">32 consoles</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary tabular-nums">v27.6.8</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">accounts 687/687</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Update</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Primary sections" class="px-page-margin pt-gutter-sm bg-surface border-b border-outline-variant">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Workspace sections" class="flex flex-wrap items-center gap-gutter-xs">
+          <button role="tab" id="tab-accounts" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Accounts</span>
+          </button>
+          <button role="tab" id="tab-monitor" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Monitor</span>
+          </button>
+          <button role="tab" id="tab-consoles" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consoles</span>
+          </button>
+          <button role="tab" id="tab-status" aria-selected="true" tabindex="0" class="px-gutter-lg py-gutter-sm rounded-t-sm bg-surface-container border-t border-x border-primary text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Status</span>
+          </button>
+          <button role="tab" id="tab-policies" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policies</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Status Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin bg-background">
+
+      <!-- System Health KPI Cards (Top Row) -->
+      <section aria-label="System health metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Active Streams</span>
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          </div>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-primary tabular-nums">28 / 32 Connected</p>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div class="h-full w-10/12 bg-primary"></div>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">CPU &amp; RAM Usage</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">memory</span>
+          </div>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">CPU 64% • RAM 18.4 GB / 32 GB</p>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div class="h-full w-7/12 bg-info"></div>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Network Throughput</span>
+            <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">swap_vert</span>
+          </div>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">Down 42 Mbps • Up 9 Mbps</p>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">Avg RTT 18 ms · 0.0% packet loss</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Error / Reconnect Count</span>
+            <span class="material-symbols-outlined text-body-md text-secondary" aria-hidden="true">warning</span>
+          </div>
+          <p data-design-text-token="headline-sm" class="font-headline text-headline-sm text-secondary tabular-nums">3 Warnings • 0 Fatal</p>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">Last reconnect 4m 12s ago</span>
+        </article>
+      </section>
+
+      <!-- Console Health & Connection Table -->
+      <section aria-label="Console health and connection telemetry" class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-gutter-md py-gutter-sm bg-surface border-b border-outline-variant">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Console Health &amp; Connection</h2>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">Showing 12 of 32 consoles · Poll interval 5s</span>
+        </div>
+        <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="sticky top-0 bg-surface z-10">
+              <tr class="border-b border-outline-variant">
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Console ID</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Remote Stream FPS</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Latency (ms)</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Last Heartbeat</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap text-right">Reconnect Attempts</th>
+                <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap">Status</th>
+              </tr>
+            </thead>
+            <tbody id="health-tbody" class="divide-y divide-outline-variant">
+              <!-- Populated by inline script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Logs Panel (Bottom Section) -->
+      <section aria-label="Live application logs" class="flex-1 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden flex flex-col">
+        <!-- Log Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm bg-surface border-b border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface mr-gutter-sm">Live Logs</h2>
+
+            <div role="group" aria-label="Filter logs by severity" class="flex items-center gap-gutter-xs">
+              <button type="button" data-log-level="all" aria-pressed="true" class="log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">All</button>
+              <button type="button" data-log-level="info" aria-pressed="false" class="log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">Info</button>
+              <button type="button" data-log-level="warning" aria-pressed="false" class="log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">Warning</button>
+              <button type="button" data-log-level="error" aria-pressed="false" class="log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">Error</button>
+            </div>
+
+            <select id="log-console-filter" aria-label="Filter logs by Console ID" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-xs focus:border-primary focus:ring-0">
+              <option value="all">All Consoles</option>
+            </select>
+
+            <div class="relative">
+              <input id="log-search" type="search" placeholder="Search logs..." aria-label="Search logs" class="w-56 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-mono text-mono-xs focus:border-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span id="log-feedback" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-primary" hidden>Snapshot copied</span>
+            <button id="btn-clear-logs" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Clear logs</span>
+            </button>
+            <button id="btn-export-log" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Export log</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Monospace Terminal Log Viewer -->
+        <div id="log-viewer" class="flex-1 min-h-56 max-h-72 overflow-y-auto bg-surface-container-lowest p-gutter-md font-mono text-mono-xs flex flex-col gap-gutter-xs">
+          <!-- Populated by inline script -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var healthRows = [
+        { id: 1, fps: "60 fps", latency: "12 ms", heartbeat: "1s ago", reconnects: 0, status: "Healthy" },
+        { id: 2, fps: "60 fps", latency: "14 ms", heartbeat: "1s ago", reconnects: 0, status: "Healthy" },
+        { id: 3, fps: "59 fps", latency: "16 ms", heartbeat: "2s ago", reconnects: 0, status: "Healthy" },
+        { id: 4, fps: "60 fps", latency: "15 ms", heartbeat: "1s ago", reconnects: 0, status: "Healthy" },
+        { id: 5, fps: "58 fps", latency: "21 ms", heartbeat: "2s ago", reconnects: 0, status: "Healthy" },
+        { id: 6, fps: "0 fps", latency: "—", heartbeat: "4m 18s ago", reconnects: 3, status: "Disconnected" },
+        { id: 7, fps: "60 fps", latency: "13 ms", heartbeat: "1s ago", reconnects: 0, status: "Healthy" },
+        { id: 8, fps: "54 fps", latency: "118 ms", heartbeat: "4s ago", reconnects: 1, status: "High Latency" },
+        { id: 9, fps: "0 fps", latency: "—", heartbeat: "12m 05s ago", reconnects: 5, status: "Disconnected" },
+        { id: 10, fps: "60 fps", latency: "15 ms", heartbeat: "1s ago", reconnects: 0, status: "Healthy" },
+        { id: 14, fps: "48 fps", latency: "142 ms", heartbeat: "6s ago", reconnects: 2, status: "High Latency" },
+        { id: 17, fps: "0 fps", latency: "—", heartbeat: "8m 44s ago", reconnects: 4, status: "Disconnected" }
+      ];
+
+      var logs = [
+        { ts: "03:31:58.104", level: "info", consoleId: 1, msg: "Remote stream steady at 60 fps (1080p NVENC); SBC step 4/7 completed." },
+        { ts: "03:31:56.812", level: "warning", consoleId: 14, msg: "Stream RTT elevated (142 ms); adaptive bitrate lowered to 4.5 Mbps." },
+        { ts: "03:31:54.390", level: "info", consoleId: 5, msg: "Account carolyn_fields32@outlook.com finished SBC 7/7; queueing next task." },
+        { ts: "03:31:51.022", level: "error", consoleId: 6, msg: "Remote session heartbeat timeout after 30000 ms; marked Disconnected." },
+        { ts: "03:31:48.550", level: "info", consoleId: 10, msg: "Token sync verified for GTen06 (accounts 687/687 active)." },
+        { ts: "03:31:45.219", level: "warning", consoleId: 8, msg: "Frame jitter detected on PS5-08 (latency 118 ms); retrying packet buffer." },
+        { ts: "03:31:41.901", level: "info", consoleId: 2, msg: "Auto — next unfinished selected; navigating to Squad Building Challenges." },
+        { ts: "03:31:37.448", level: "error", consoleId: 17, msg: "PS5-17 remote host unreachable; reconnect attempt #4 scheduled in 10s." },
+        { ts: "03:31:33.115", level: "info", consoleId: 3, msg: "Keepalive ACK received from GThree06 (16 ms)." },
+        { ts: "03:31:29.780", level: "warning", consoleId: 9, msg: "Console 9 idle state confirmed; awaiting manual Start or batch trigger." }
+      ];
+
+      var healthTbody = document.getElementById("health-tbody");
+      var logViewer = document.getElementById("log-viewer");
+      var consoleSelect = document.getElementById("log-console-filter");
+      var logSearch = document.getElementById("log-search");
+      var activeLevel = "all";
+
+      for (var i = 1; i <= 32; i++) {
+        var opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = "Console " + i;
+        consoleSelect.appendChild(opt);
+      }
+
+      function renderHealthTable() {
+        healthTbody.innerHTML = healthRows.map(function (row, idx) {
+          var rowBg = idx % 2 === 0 ? "bg-surface-container-low" : "bg-surface";
+          var pillCls = "bg-surface-container border-primary text-primary";
+          if (row.status === "High Latency") pillCls = "bg-surface-container border-secondary text-secondary";
+          if (row.status === "Disconnected") pillCls = "bg-surface-container border-error text-error";
+
+          return (
+            '<tr class="' + rowBg + ' hover:bg-surface-container transition-colors duration-state-change ease-state-change">' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">Console ' + row.id + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface tabular-nums whitespace-nowrap">' + row.fps + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant tabular-nums whitespace-nowrap">' + row.latency + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface-variant tabular-nums whitespace-nowrap">' + row.heartbeat + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs font-mono text-mono-xs text-on-surface tabular-nums text-right whitespace-nowrap">' + row.reconnects + '</td>' +
+              '<td class="px-gutter-md py-gutter-xs whitespace-nowrap">' +
+                '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-sm border font-label text-label-sm ' + pillCls + '">' + row.status + '</span>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+
+      function renderLogs() {
+        var selectedConsole = consoleSelect.value;
+        var query = logSearch.value.trim().toLowerCase();
+
+        var filtered = logs.filter(function (entry) {
+          if (activeLevel !== "all" && entry.level !== activeLevel) return false;
+          if (selectedConsole !== "all" && String(entry.consoleId) !== selectedConsole) return false;
+          if (query && entry.msg.toLowerCase().indexOf(query) === -1 && ("console " + entry.consoleId).indexOf(query) === -1) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          logViewer.innerHTML = '<p class="text-on-surface-variant">No log entries match the current filters.</p>';
+          return;
+        }
+
+        logViewer.innerHTML = filtered.map(function (entry) {
+          var lvlCls = "text-info";
+          var lvlTag = "INFO";
+          if (entry.level === "warning") { lvlCls = "text-secondary"; lvlTag = "WARN"; }
+          if (entry.level === "error") { lvlCls = "text-error"; lvlTag = "ERR "; }
+
+          return (
+            '<div class="flex items-start gap-gutter-sm leading-relaxed">' +
+              '<span class="text-on-surface-variant tabular-nums shrink-0">[' + entry.ts + ']</span>' +
+              '<span class="' + lvlCls + ' shrink-0">[' + lvlTag + ']</span>' +
+              '<span class="text-primary shrink-0">[C' + (entry.consoleId < 10 ? "0" + entry.consoleId : entry.consoleId) + ']</span>' +
+              '<span class="text-on-surface">' + entry.msg + '</span>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      document.querySelectorAll(".log-filter-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeLevel = btn.getAttribute("data-log-level");
+          document.querySelectorAll(".log-filter-pill").forEach(function (p) {
+            var active = p.getAttribute("data-log-level") === activeLevel;
+            p.setAttribute("aria-pressed", active ? "true" : "false");
+            p.className = active
+              ? "log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change"
+              : "log-filter-pill px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change";
+          });
+          renderLogs();
+        });
+      });
+
+      consoleSelect.addEventListener("change", renderLogs);
+      logSearch.addEventListener("input", renderLogs);
+
+      document.getElementById("btn-clear-logs").addEventListener("click", function () {
+        logs = [];
+        renderLogs();
+      });
+
+      document.getElementById("btn-export-log").addEventListener("click", function () {
+        var fb = document.getElementById("log-feedback");
+        fb.hidden = false;
+        setTimeout(function () { fb.hidden = true; }, 2000);
+      });
+
+      renderHealthTable();
+      renderLogs();
+    })();
+  </script>
+
+
+</body></html>

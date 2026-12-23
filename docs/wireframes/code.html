@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerAuctions — Policies</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#62DF7D',
+        'on-primary': '#003914',
+        'primary-container': '#1CA64D',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#F9BC53',
+        'on-secondary': '#432C00',
+        'secondary-container': '#BD8721',
+        'on-secondary-container': '#0A0400',
+        'info': '#60A5FA',
+        'on-info': '#0B1E3D',
+        'info-container': '#2563EB',
+        'on-info-container': '#FFFFFF',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#991B1B',
+        'on-error-container': '#FEE2E2',
+        'background': '#0B0E11',
+        'on-background': '#E1E2E7',
+        'surface': '#111417',
+        'surface-container-lowest': '#0B0E11',
+        'surface-container-low': '#16191D',
+        'surface-container': '#1D2023',
+        'surface-container-high': '#272A2D',
+        'surface-container-highest': '#323538',
+        'on-surface': '#E1E2E7',
+        'on-surface-variant': '#A9ABAF',
+        'outline': '#5C5F62',
+        'outline-variant': '#2E3134',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Windows Desktop Titlebar Chrome -->
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-xs font-medium">PA</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">PlayerAuctions v27.6.8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Minimize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">minimize</span>
+        </button>
+        <button type="button" aria-label="Maximize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">crop_square</span>
+        </button>
+        <button type="button" aria-label="Close window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-surface border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-secondary-container border border-secondary flex items-center justify-center shrink-0">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-secondary-container">PA</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">PlayerAuctions</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Manage accounts, remotes and bots</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System online" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">online</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">32 consoles</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary tabular-nums">v27.6.8</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">accounts 687/687</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Update</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Primary sections" class="px-page-margin pt-gutter-sm bg-surface border-b border-outline-variant">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Workspace sections" class="flex flex-wrap items-center gap-gutter-xs">
+          <button role="tab" id="tab-accounts" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Accounts</span>
+          </button>
+          <button role="tab" id="tab-monitor" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Monitor</span>
+          </button>
+          <button role="tab" id="tab-consoles" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consoles</span>
+          </button>
+          <button role="tab" id="tab-status" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Status</span>
+          </button>
+          <button role="tab" id="tab-policies" aria-selected="true" tabindex="0" class="px-gutter-lg py-gutter-sm rounded-t-sm bg-surface-container border-t border-x border-primary text-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policies</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Policies Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin bg-background">
+
+      <!-- Action Toolbar -->
+      <section aria-label="Policy save and reset controls" class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span id="unsaved-dot" class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span id="unsaved-label" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary">Unsaved changes · 1 pending edit</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="btn-reset-policies" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Reset to Default</span>
+          </button>
+          <button id="btn-save-policies" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Save Policies</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Settings Cards Grid (2-Column Layout) -->
+      <section aria-label="Policy configuration cards" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+
+        <!-- Card 1: Startup & Staggering -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Startup &amp; Staggering</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Control launch pacing and simultaneous login concurrency across consoles.</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">schedule_send</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="input-start-delay" data-design-text-token="body-md" class="text-body-md text-on-surface">Start delay between consoles</label>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="input-start-delay" type="number" min="1" max="120" value="10" class="policy-input w-24 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm text-right tabular-nums focus:border-primary focus:ring-0">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant w-10">sec</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="input-max-logins" data-design-text-token="body-md" class="text-body-md text-on-surface">Max concurrent logins</label>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="input-max-logins" type="number" min="1" max="32" value="4" class="policy-input w-24 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm text-right tabular-nums focus:border-primary focus:ring-0">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant w-10">jobs</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Auto-reconnect</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Automatically re-attach dropped PS5 remote sessions</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Auto-reconnect" class="policy-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary-container border border-primary transition-colors duration-state-change ease-state-change">
+                <span class="translate-x-5 inline-block h-4 w-4 rounded-full bg-on-primary-container transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Error Handling & Retry -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Error Handling &amp; Retry</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Configure fault thresholds, cooldown timers, and login failure fallback actions.</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">restart_alt</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="input-max-retries" data-design-text-token="body-md" class="text-body-md text-on-surface">Max retry attempts before pause</label>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="input-max-retries" type="number" min="0" max="20" value="3" class="policy-input w-24 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm text-right tabular-nums focus:border-primary focus:ring-0">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant w-10">tries</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="input-cooldown" data-design-text-token="body-md" class="text-body-md text-on-surface">Cooldown duration</label>
+              <div class="flex items-center gap-gutter-xs">
+                <input id="input-cooldown" type="number" min="1" max="120" value="15" class="policy-input w-24 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm text-right tabular-nums focus:border-primary focus:ring-0">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant w-10">min</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <label for="select-failure-action" data-design-text-token="body-md" class="text-body-md text-on-surface">Action on login failure</label>
+              <select id="select-failure-action" class="policy-input w-48 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-0">
+                <option selected>Pause console</option>
+                <option>Switch account</option>
+                <option>Notify</option>
+              </select>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: Remote Stream Quality -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Remote Stream Quality</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Balance Monitor grid thumbnail clarity against host GPU/CPU overhead.</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">videocam</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="select-thumb-fps" data-design-text-token="body-md" class="text-body-md text-on-surface">Thumbnail FPS</label>
+              <select id="select-thumb-fps" class="policy-input w-48 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <option>1 FPS</option>
+                <option selected>3 FPS</option>
+                <option>5 FPS</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="select-res-cap" data-design-text-token="body-md" class="text-body-md text-on-surface">Stream resolution cap</label>
+              <select id="select-res-cap" class="policy-input w-48 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <option>360p</option>
+                <option selected>480p</option>
+                <option>720p</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Hardware decoding</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Offload H.264/HEVC decode to NVDEC / QuickSync</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Hardware decoding" class="policy-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary-container border border-primary transition-colors duration-state-change ease-state-change">
+                <span class="translate-x-5 inline-block h-4 w-4 rounded-full bg-on-primary-container transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: Active Hours & Scheduling -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-md bg-surface-container-low border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Active Hours &amp; Scheduling</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Define daily bot operating windows and automatic off-hours pause rules.</p>
+            </div>
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">schedule</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="body-md" class="text-body-md text-on-surface">Daily active window</span>
+              <div class="flex items-center gap-gutter-sm">
+                <input id="input-start-time" type="time" value="06:00" aria-label="Start time" class="policy-input px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0">
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">to</span>
+                <input id="input-end-time" type="time" value="23:30" aria-label="End time" class="policy-input px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-0">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="select-timezone" data-design-text-token="body-md" class="text-body-md text-on-surface">Timezone</label>
+              <select id="select-timezone" class="policy-input w-64 px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-mono text-mono-xs focus:border-primary focus:ring-0">
+                <option selected>UTC-08:00 (America/Los_Angeles)</option>
+                <option>UTC-05:00 (America/New_York)</option>
+                <option>UTC+00:00 (UTC)</option>
+                <option>UTC+01:00 (Europe/London)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs border-t border-outline-variant">
+              <div class="flex flex-col">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Auto-pause outside hours</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Gracefully finish active SBC and pause bots at end time</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Auto-pause outside hours" class="policy-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline transition-colors duration-state-change ease-state-change">
+                <span class="translate-x-1 inline-block h-4 w-4 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var unsavedDot = document.getElementById("unsaved-dot");
+      var unsavedLabel = document.getElementById("unsaved-label");
+
+      function markDirty() {
+        unsavedDot.className = "w-2 h-2 rounded-full bg-secondary";
+        unsavedLabel.className = "font-mono text-mono-xs text-secondary";
+        unsavedLabel.textContent = "Unsaved changes";
+      }
+
+      function markSaved(msg) {
+        unsavedDot.className = "w-2 h-2 rounded-full bg-primary";
+        unsavedLabel.className = "font-mono text-mono-xs text-primary";
+        unsavedLabel.textContent = msg;
+      }
+
+      document.querySelectorAll(".policy-switch").forEach(function (sw) {
+        sw.addEventListener("click", function () {
+          var checked = sw.getAttribute("aria-checked") === "true";
+          var next = !checked;
+          sw.setAttribute("aria-checked", next ? "true" : "false");
+          var knob = sw.querySelector("span");
+          if (next) {
+            sw.className = "policy-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary-container border border-primary transition-colors duration-state-change ease-state-change";
+            knob.className = "translate-x-5 inline-block h-4 w-4 rounded-full bg-on-primary-container transition-transform duration-state-change ease-state-change";
+          } else {
+            sw.className = "policy-switch relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline transition-colors duration-state-change ease-state-change";
+            knob.className = "translate-x-1 inline-block h-4 w-4 rounded-full bg-on-surface-variant transition-transform duration-state-change ease-state-change";
+          }
+          markDirty();
+        });
+      });
+
+      document.querySelectorAll(".policy-input").forEach(function (inp) {
+        inp.addEventListener("change", markDirty);
+        inp.addEventListener("input", markDirty);
+      });
+
+      document.getElementById("btn-save-policies").addEventListener("click", function () {
+        markSaved("All policies saved");
+      });
+
+      document.getElementById("btn-reset-policies").addEventListener("click", function () {
+        document.getElementById("input-start-delay").value = 10;
+        document.getElementById("input-max-logins").value = 4;
+        document.getElementById("input-max-retries").value = 3;
+        document.getElementById("input-cooldown").value = 15;
+        document.getElementById("select-failure-action").value = "Pause console";
+        document.getElementById("select-thumb-fps").value = "3 FPS";
+        document.getElementById("select-res-cap").value = "480p";
+        document.getElementById("input-start-time").value = "06:00";
+        document.getElementById("input-end-time").value = "23:30";
+        markSaved("Reset to default policies");
+      });
+    })();
+  </script>
+
+
+</body></html>

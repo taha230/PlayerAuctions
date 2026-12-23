@@ -1,0 +1,514 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayerAuctions — Monitor</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#62DF7D',
+        'on-primary': '#003914',
+        'primary-container': '#1CA64D',
+        'on-primary-container': '#2A2A2A',
+        'secondary': '#F9BC53',
+        'on-secondary': '#432C00',
+        'secondary-container': '#BD8721',
+        'on-secondary-container': '#0A0400',
+        'info': '#60A5FA',
+        'on-info': '#0B1E3D',
+        'info-container': '#2563EB',
+        'on-info-container': '#FFFFFF',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+        'error-container': '#991B1B',
+        'on-error-container': '#FEE2E2',
+        'background': '#0B0E11',
+        'on-background': '#E1E2E7',
+        'surface': '#111417',
+        'surface-container-lowest': '#0B0E11',
+        'surface-container-low': '#16191D',
+        'surface-container': '#1D2023',
+        'surface-container-high': '#272A2D',
+        'surface-container-highest': '#323538',
+        'on-surface': '#E1E2E7',
+        'on-surface-variant': '#A9ABAF',
+        'outline': '#5C5F62',
+        'outline-variant': '#2E3134',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '15px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Windows Desktop Titlebar Chrome -->
+    <div class="flex items-center justify-between px-gutter-lg py-gutter-xs bg-surface-container-lowest border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center px-gutter-xs py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-mono text-mono-xs font-medium">PA</span>
+        <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">PlayerAuctions v27.6.8</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Minimize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">minimize</span>
+        </button>
+        <button type="button" aria-label="Maximize window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">crop_square</span>
+        </button>
+        <button type="button" aria-label="Close window" class="p-gutter-xs rounded-sm text-on-surface-variant hover:text-error hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-body-md">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md px-page-margin py-gutter-md bg-surface border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-secondary-container border border-secondary flex items-center justify-center shrink-0">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-secondary-container">PA</span>
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">PlayerAuctions</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Manage accounts, remotes and bots</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-outline-variant">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="System online" class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">online</span>
+          </div>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">32 consoles</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-secondary tabular-nums">v27.6.8</span>
+          <span class="text-outline-variant" aria-hidden="true">|</span>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">accounts 687/687</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Update</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav aria-label="Primary sections" class="px-page-margin pt-gutter-sm bg-surface border-b border-outline-variant">
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Workspace sections" class="flex flex-wrap items-center gap-gutter-xs">
+          <button role="tab" id="tab-accounts" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Accounts</span>
+          </button>
+          <button role="tab" id="tab-monitor" aria-selected="true" tabindex="0" class="px-gutter-lg py-gutter-sm rounded-t-sm bg-surface-container border-t border-x border-outline text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Monitor</span>
+          </button>
+          <button role="tab" id="tab-consoles" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Consoles</span>
+          </button>
+          <button role="tab" id="tab-status" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Status</span>
+          </button>
+          <button role="tab" id="tab-policies" aria-selected="false" tabindex="-1" class="px-gutter-lg py-gutter-sm rounded-t-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Policies</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Monitor Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-md p-page-margin bg-background">
+
+      <!-- Control & Filter Bar -->
+      <section aria-label="Bulk controls and status filters" class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded-md bg-surface-container-low border border-outline-variant">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- Bulk Action Buttons -->
+          <div class="flex items-center gap-gutter-sm">
+            <button id="btn-stop-all" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-error text-error hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-error">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Stop all</span>
+            </button>
+            <button id="btn-pause-all" data-component-id="button-warning" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface-container-low border border-secondary text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-secondary">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Pause all</span>
+            </button>
+          </div>
+
+          <!-- Show browser on login checkbox -->
+          <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container transition-colors duration-state-change ease-state-change">
+            <input id="chk-show-browser" type="checkbox" checked class="w-4 h-4 rounded-sm bg-surface-container border-outline text-primary-container focus:ring-primary focus:ring-offset-0">
+            <span data-design-text-token="body-md" class="text-body-md text-on-surface">Show browser on login</span>
+          </label>
+
+          <!-- Clickable Status Filter Pills -->
+          <div role="group" aria-label="Filter consoles by status" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">All 32</span>
+            </button>
+            <button type="button" data-filter="running" aria-pressed="false" class="filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Running 28</span>
+            </button>
+            <button type="button" data-filter="paused" aria-pressed="false" class="filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Paused 1</span>
+            </button>
+            <button type="button" data-filter="idle" aria-pressed="false" class="filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Off / Idle 3</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="summary-telemetry" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">32 consoles · 28 active remotes</span>
+        </div>
+      </section>
+
+      <!-- 32 PS5 Console Grid (6-Column Responsive Desktop Grid) -->
+      <section aria-label="PS5 Console Monitor Grid">
+        <div id="console-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-gutter-md items-stretch">
+          <!-- 32 console cards rendered by inline script -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var consoles = [
+        { id: 1, remote: "PS5-01", consoleName: "GOne02", email: "sadler_thaddeus87@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "Series", windowVisible: true },
+        { id: 2, remote: "PS5-02", consoleName: "GTwo02", email: "bowen_lowell61@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 3, remote: "PS5-03", consoleName: "GThree06", email: "connors-donovan8@outlook.com", status: "running", sbcProgress: "5/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 4, remote: "PS5-04", consoleName: "GFour06", email: "marcy_lane67@outlook.com", status: "running", sbcProgress: "6/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 5, remote: "PS5-05", consoleName: "GFive06", email: "carolyn_fields32@outlook.com", status: "running", sbcProgress: "7/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 6, remote: "PS5-06", consoleName: "GSix04", email: "kayleigh_hooper29@outlook.com", status: "idle", sbcProgress: "7/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+
+        { id: 7, remote: "PS5-07", consoleName: "GSeven05", email: "joslyn_albright85@outlook.com", status: "running", sbcProgress: "1/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 8, remote: "PS5-08", consoleName: "GEight07", email: "brantley_erick15@outlook.com", status: "running", sbcProgress: "0/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 9, remote: "PS5-09", consoleName: "GNine05", email: "faulkner-gus70@outlook.com", status: "idle", sbcProgress: "5/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 10, remote: "PS5-10", consoleName: "GTen06", email: "boswell_trinidad15@outlook.com", status: "running", sbcProgress: "2/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 11, remote: "PS5-11", consoleName: "GEleven06", email: "monica_gardner2@outlook.com", status: "running", sbcProgress: "6/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 12, remote: "PS5-12", consoleName: "GTwelve07", email: "briggs_barry78@outlook.com", status: "running", sbcProgress: "0/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+
+        { id: 13, remote: "PS5-13", consoleName: "GThirteen01", email: "sherman_jakobe75@outlook.com", status: "running", sbcProgress: "3/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: true, PE: false, RIV: false }, tier: "Series", windowVisible: false },
+        { id: 14, remote: "PS5-14", consoleName: "BRThree01", email: "corona_kris55@outlook.com", status: "paused", sbcProgress: "2/7", task: "SBC — Squad Building", badges: { SBC: true, SQ: false, PE: true, RIV: false }, tier: "Series", windowVisible: true },
+        { id: 15, remote: "PS5-15", consoleName: "BRFive01", email: "frank_otto96@outlook.com", status: "running", sbcProgress: "5/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 16, remote: "PS5-16", consoleName: "BRSeven01", email: "callum_davies8288@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: true }, tier: "One", windowVisible: false },
+        { id: 17, remote: "PS5-17", consoleName: "BRNine01", email: "levine_brittni48@outlook.com", status: "idle", sbcProgress: "7/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 18, remote: "PS5-18", consoleName: "BROne01", email: "joan_meeks16@outlook.com", status: "running", sbcProgress: "1/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "Series", windowVisible: false },
+
+        { id: 19, remote: "PS5-19", consoleName: "NAlpha02", email: "keller_devon44@outlook.com", status: "running", sbcProgress: "6/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 20, remote: "PS5-20", consoleName: "NBeta03", email: "tate_mariah19@outlook.com", status: "running", sbcProgress: "3/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: true, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 21, remote: "PS5-21", consoleName: "NGamma04", email: "holt_darius81@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "Series", windowVisible: false },
+        { id: 22, remote: "PS5-22", consoleName: "NDelta01", email: "vargas_elena63@outlook.com", status: "running", sbcProgress: "2/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: true, RIV: false }, tier: "One", windowVisible: false },
+        { id: 23, remote: "PS5-23", consoleName: "NEpsilon05", email: "hardy_lucas09@outlook.com", status: "running", sbcProgress: "5/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 24, remote: "PS5-24", consoleName: "NZeta02", email: "morse_nadia74@outlook.com", status: "running", sbcProgress: "6/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: true }, tier: "One", windowVisible: false },
+
+        { id: 25, remote: "PS5-25", consoleName: "SOne04", email: "cruz_mateo52@outlook.com", status: "running", sbcProgress: "1/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "Series", windowVisible: false },
+        { id: 26, remote: "PS5-26", consoleName: "STwo01", email: "phelps_claire30@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 27, remote: "PS5-27", consoleName: "SThree03", email: "barton_felix68@outlook.com", status: "running", sbcProgress: "7/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: true, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 28, remote: "PS5-28", consoleName: "SFour02", email: "owen_sydney91@outlook.com", status: "running", sbcProgress: "3/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 29, remote: "PS5-29", consoleName: "SFive06", email: "lowe_henrik14@outlook.com", status: "running", sbcProgress: "2/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "Series", windowVisible: false },
+        { id: 30, remote: "PS5-30", consoleName: "SSix05", email: "gentry_paige27@outlook.com", status: "running", sbcProgress: "5/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: true, RIV: false }, tier: "One", windowVisible: false },
+        { id: 31, remote: "PS5-31", consoleName: "SSeven01", email: "nolan_xavier88@outlook.com", status: "running", sbcProgress: "4/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false },
+        { id: 32, remote: "PS5-32", consoleName: "SEight04", email: "curry_tessa41@outlook.com", status: "running", sbcProgress: "6/7", task: "Auto — next unfinished", badges: { SBC: true, SQ: false, PE: false, RIV: false }, tier: "One", windowVisible: false }
+      ];
+
+      var activeFilter = "all";
+      var gridEl = document.getElementById("console-grid");
+      var summaryEl = document.getElementById("summary-telemetry");
+
+      function getBorderClass(status) {
+        if (status === "running") return "border-primary";
+        if (status === "paused") return "border-secondary";
+        return "border-info";
+      }
+
+      function getStatusTextClass(status) {
+        if (status === "running") return "text-primary";
+        if (status === "paused") return "text-secondary";
+        return "text-info";
+      }
+
+      function getStatusLabel(status) {
+        if (status === "running") return "RUNNING";
+        if (status === "paused") return "PAUSED";
+        return "READY";
+      }
+
+      function renderFeedWireframe(item) {
+        if (item.status === "idle") {
+          return (
+            '<div class="aspect-video rounded-sm bg-surface-container-lowest border border-outline-variant flex flex-col items-center justify-center gap-gutter-xs">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">OFF</span>' +
+            '</div>'
+          );
+        }
+        if (item.status === "paused") {
+          return (
+            '<div class="aspect-video rounded-sm bg-surface-container-lowest border border-secondary flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm">' +
+              '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">PAUSED</span>' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">Stream held · ' + item.remote + '</span>' +
+            '</div>'
+          );
+        }
+        return (
+          '<div class="aspect-video rounded-sm bg-surface-container-lowest border border-outline-variant flex flex-col justify-between p-gutter-sm">' +
+            '<div class="flex items-center justify-between">' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-primary">LIVE · 1080p</span>' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">' + item.remote + '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-5 gap-gutter-xs items-center py-gutter-xs">' +
+              '<div class="h-6 rounded-sm bg-surface-container border border-outline-variant"></div>' +
+              '<div class="h-6 rounded-sm bg-surface-container border border-outline-variant"></div>' +
+              '<div class="h-6 rounded-sm bg-surface-container-high border border-primary"></div>' +
+              '<div class="h-6 rounded-sm bg-surface-container border border-outline-variant"></div>' +
+              '<div class="h-6 rounded-sm bg-surface-container border border-outline-variant"></div>' +
+            '</div>' +
+            '<div class="flex items-center justify-between">' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">PS5 Remote Feed</span>' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">60 fps</span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderBadgeCheckboxes(item) {
+        var keys = ["SBC", "SQ", "PE", "RIV"];
+        return keys.map(function (key) {
+          var active = item.badges[key];
+          var boxClass = active
+            ? "bg-primary-container border-primary text-on-primary-container"
+            : "bg-surface-container border-outline-variant text-on-surface-variant";
+          var labelClass = active ? "text-on-surface" : "text-on-surface-variant";
+          return (
+            '<button type="button" data-action="toggle-badge" data-id="' + item.id + '" data-badge="' + key + '" class="inline-flex items-center gap-gutter-xs cursor-pointer">' +
+              '<span class="w-3.5 h-3.5 rounded-sm border inline-flex items-center justify-center ' + boxClass + '">' +
+                (active ? '<span class="material-symbols-outlined text-mono-xs">check</span>' : '') +
+              '</span>' +
+              '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs ' + labelClass + '">' + key + '</span>' +
+            '</button>'
+          );
+        }).join("");
+      }
+
+      function renderActionButtons(item) {
+        var windowLabel = item.windowVisible ? "Hide window" : "Show / Hide window";
+        if (item.status === "idle") {
+          return (
+            '<footer class="flex flex-col gap-gutter-xs mt-auto">' +
+              '<button type="button" data-action="start" data-id="' + item.id + '" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-colors duration-state-change ease-state-change">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">Start</span>' +
+              '</button>' +
+              '<button type="button" data-action="toggle-window" data-id="' + item.id + '" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + windowLabel + '</span>' +
+              '</button>' +
+            '</footer>'
+          );
+        }
+        return (
+          '<footer class="flex flex-col gap-gutter-xs mt-auto">' +
+            '<div class="grid grid-cols-2 gap-gutter-xs">' +
+              '<button type="button" data-action="stop" data-id="' + item.id + '" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-error text-error hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change ease-state-change">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">Stop</span>' +
+              '</button>' +
+              '<button type="button" data-action="pause" data-id="' + item.id + '" class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container-low border border-secondary text-secondary hover:bg-secondary-container hover:text-on-secondary-container transition-colors duration-state-change ease-state-change">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + (item.status === "paused" ? "Resume" : "Pause") + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<button type="button" data-action="toggle-window" data-id="' + item.id + '" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">' +
+              '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + windowLabel + '</span>' +
+            '</button>' +
+          '</footer>'
+        );
+      }
+
+      function renderGrid() {
+        var visible = consoles.filter(function (item) {
+          if (activeFilter === "all") return true;
+          return item.status === activeFilter;
+        });
+
+        gridEl.innerHTML = visible.map(function (item) {
+          var borderClass = getBorderClass(item.status);
+          var statusTextClass = getStatusTextClass(item.status);
+          var statusLabel = getStatusLabel(item.status);
+
+          return (
+            '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-low border ' + borderClass + ' p-gutter-sm flex flex-col gap-gutter-sm">' +
+              '<header class="flex flex-col gap-gutter-xs">' +
+                '<div class="flex items-center justify-between gap-gutter-xs">' +
+                  '<span data-design-text-token="mono-sm" class="font-mono text-mono-sm ' + statusTextClass + ' tabular-nums">' + item.id + '</span>' +
+                  '<div class="flex items-center gap-gutter-xs flex-wrap">' +
+                    renderBadgeCheckboxes(item) +
+                  '</div>' +
+                  '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">' + item.tier + '</span>' +
+                '</div>' +
+                '<div class="flex flex-col">' +
+                  '<p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant truncate">Remote: ' + item.remote + ' · ' + item.email + '</p>' +
+                  '<p data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface">On console: ' + item.consoleName + '</p>' +
+                '</div>' +
+              '</header>' +
+
+              '<div>' +
+                '<select aria-label="Task mode for console ' + item.id + '" class="w-full px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface font-body text-body-sm focus:border-primary focus:ring-0">' +
+                  '<option' + (item.task === "Auto — next unfinished" ? " selected" : "") + '>Auto — next unfinished</option>' +
+                  '<option' + (item.task === "SBC — Squad Building" ? " selected" : "") + '>SBC — Squad Building</option>' +
+                  '<option>SQ — Squad Battles</option>' +
+                  '<option>RIV — Division Rivals</option>' +
+                '</select>' +
+              '</div>' +
+
+              renderFeedWireframe(item) +
+
+              '<div class="flex items-center justify-between">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm ' + statusTextClass + '">' + statusLabel + '</span>' +
+                '<span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">SBC ' + item.sbcProgress + '</span>' +
+              '</div>' +
+
+              renderActionButtons(item) +
+            '</article>'
+          );
+        }).join("");
+
+        updateCounts();
+      }
+
+      function updateCounts() {
+        var runningCount = consoles.filter(function (c) { return c.status === "running"; }).length;
+        var pausedCount = consoles.filter(function (c) { return c.status === "paused"; }).length;
+        var idleCount = consoles.filter(function (c) { return c.status === "idle"; }).length;
+
+        var pills = document.querySelectorAll(".filter-pill");
+        pills.forEach(function (pill) {
+          var filter = pill.getAttribute("data-filter");
+          var span = pill.querySelector("span");
+          if (filter === "all") span.textContent = "All " + consoles.length;
+          if (filter === "running") span.textContent = "Running " + runningCount;
+          if (filter === "paused") span.textContent = "Paused " + pausedCount;
+          if (filter === "idle") span.textContent = "Off / Idle " + idleCount;
+
+          var isActive = filter === activeFilter;
+          pill.setAttribute("aria-pressed", isActive ? "true" : "false");
+          if (isActive) {
+            pill.className = "filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary tabular-nums transition-colors duration-state-change ease-state-change";
+          } else {
+            pill.className = "filter-pill inline-flex items-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface tabular-nums transition-colors duration-state-change ease-state-change";
+          }
+        });
+
+        summaryEl.textContent = consoles.length + " consoles · " + runningCount + " active remotes";
+      }
+
+      document.querySelectorAll(".filter-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          activeFilter = pill.getAttribute("data-filter");
+          renderGrid();
+        });
+      });
+
+      document.getElementById("btn-stop-all").addEventListener("click", function () {
+        consoles.forEach(function (c) { c.status = "idle"; });
+        renderGrid();
+      });
+
+      document.getElementById("btn-pause-all").addEventListener("click", function () {
+        consoles.forEach(function (c) {
+          if (c.status === "running") c.status = "paused";
+        });
+        renderGrid();
+      });
+
+      gridEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        var id = Number(btn.getAttribute("data-id"));
+        var action = btn.getAttribute("data-action");
+        var item = consoles.find(function (c) { return c.id === id; });
+        if (!item) return;
+
+        if (action === "start") item.status = "running";
+        if (action === "stop") item.status = "idle";
+        if (action === "pause") item.status = item.status === "paused" ? "running" : "paused";
+        if (action === "toggle-window") item.windowVisible = !item.windowVisible;
+        if (action === "toggle-badge") {
+          var badge = btn.getAttribute("data-badge");
+          item.badges[badge] = !item.badges[badge];
+        }
+        renderGrid();
+      });
+
+      renderGrid();
+    })();
+  </script>
+
+
+</body></html>
